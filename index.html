@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Without Ads</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0f2c;
+      color: white;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: #0e163d;
+      position: sticky;
+      top: 0;
+    }
+
+    header h2 {
+      color: #4da6ff;
+    }
+
+    header nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    header nav a:hover {
+      color: #4da6ff;
+    }
+
+    header .btn {
+      background: #ff0077;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 50px 10%;
+    }
+
+    .hero-left {
+      max-width: 50%;
+    }
+
+    .hero-left h1 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+
+    .hero-left h2 {
+      font-size: 1.5rem;
+      color: #4da6ff;
+    }
+
+    .hero-left p {
+      margin: 20px 0;
+      line-height: 1.5;
+    }
+
+    .hero-left .buttons {
+      margin-top: 20px;
+    }
+
+    .hero-left .buttons a {
+      margin-right: 15px;
+      padding: 10px 20px;
+      background: #4da6ff;
+      border-radius: 8px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .hero-left .buttons a:hover {
+      background: #3377cc;
+    }
+
+    /* Profile image frame */
+    .hero-right {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 5px solid #4da6ff;
+      box-shadow: 0 0 20px #4da6ff;
+      flex-shrink: 0;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* perfect adjust inside circle */
+      display: block;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      padding: 40px 10%;
+      background: #11173f;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat h3 {
+      color: #4da6ff;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>Without Ads</h2>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Hello, I'm</h1>
+      <h2>Angaj Kumar</h2>
+      <h3>And I'm a Data Scientist <span id="typewriter"></span></h3>
+      <p>
+        Watched Youtube Video Without ads. <br>
+        lots of Enjoye.
+      </p>
+      <div class="buttons">
+        <a href="#">Nothing</a>
+        <a href="#">Contact Me</a>
+      </div>
+      <br>
+      <br>
+      <br>
+      <br>
+      <body>
+        <h1>Raiddy</h1>
+      </body>
+    </div>
+    
+    <!-- ✅ Only profile image -->
+    <div class="hero-right">
+      <img src="m2.png" alt="My Photo">
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <h3>1k+</h3>
+      <p>Visit user</p>
+    </div>
+    <div class="stat">
+      <h3>3.1k ***</h3>
+      <p>Ratings</p>
+    </div>
+  </section>
+    <br>
+    
+    <body>
+        <h1>Video Serise</h1>
+        <br>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/jerPVDaHbEA?si=AAvrxuH9_SNtlJ_-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </body>
+
+  <script>
+    // Typewriter effect
+    const roles = ["Data Scientist", "AI Enthusiast", "Build AI Application"];
+    let roleIndex = 0;
+    let charIndex = 0;
+    const speed = 100;
+    const typewriter = document.getElementById("typewriter");
+
+    function typeEffect() {
+      if (charIndex < roles[roleIndex].length) {
+        typewriter.textContent += roles[roleIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeEffect, speed);
+      } else {
+        setTimeout(eraseEffect, 1500);
+      }
+    }
+
+    function eraseEffect() {
+      if (charIndex > 0) {
+        typewriter.textContent = roles[roleIndex].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(eraseEffect, speed / 2);
+      } else {
+        roleIndex = (roleIndex + 1) % roles.length;
+        setTimeout(typeEffect, speed);
+      }
+    }
+
+    window.onload = typeEffect;
+  </script>
+
+</body>
+</html>
